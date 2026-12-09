@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Microsoft Family Safety integration, created from the Gladys JavaScript template.
+- One device per child with today's screen time and the time left (minutes), read from the Microsoft cloud with a refresh token (cloud transport only, read-only).
+- Scene triggers "Screen time limit reached" and "Screen time running low", scene actions "Refresh screen time" and "Get the screen time of a child", and a "Screen time" dashboard widget.
+- "Test the connection" button, and manifest texts and documentation in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The demo devices, the Open-Meteo example and their tests, scene entries and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-microsoft-family-safety/commits/main

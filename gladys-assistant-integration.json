@@ -3,177 +3,311 @@
   "type": "device",
   "name": "Microsoft Family Safety",
   "description": {
-    "en": "Temps d'écran Windows / Xbox",
-    "fr": "Intégration Microsoft Family Safety pour Gladys Assistant.",
-    "de": "Microsoft Family Safety-Integration für Gladys Assistant.",
-    "es": "Integración de Microsoft Family Safety para Gladys Assistant."
+    "en": "Windows and Xbox screen time of your children, from Microsoft Family Safety",
+    "fr": "Temps d'écran Windows et Xbox de vos enfants via Microsoft Family Safety",
+    "de": "Windows- und Xbox-Bildschirmzeit Ihrer Kinder über Microsoft Family Safety",
+    "es": "Tiempo de pantalla de Windows y Xbox de sus hijos con Microsoft Family Safety"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-microsoft-family-safety:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-microsoft-family-safety/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Microsoft offers no official API: paste a refresh token of the parent Microsoft account. The documentation explains how to get one.",
+        "fr": "Microsoft ne propose pas d'API officielle : collez un jeton de rafraîchissement du compte Microsoft parent. La documentation explique comment l'obtenir.",
+        "de": "Microsoft bietet keine offizielle API: Fügen Sie ein Refresh-Token des Microsoft-Elternkontos ein. Die Dokumentation erklärt, wie Sie es erhalten.",
+        "es": "Microsoft no ofrece una API oficial: pegue un token de actualización de la cuenta Microsoft del padre o madre. La documentación explica cómo obtenerlo."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://account.microsoft.com/family",
+          "label": {
+            "en": "Microsoft Family",
+            "fr": "Microsoft Family",
+            "de": "Microsoft Family",
+            "es": "Microsoft Family"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "refresh_token",
+      "type": "secret",
+      "label": {
+        "en": "Refresh token",
+        "fr": "Jeton de rafraîchissement",
+        "de": "Refresh-Token",
+        "es": "Token de actualización"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "OAuth refresh token of the parent Microsoft account.",
+        "fr": "Jeton OAuth de rafraîchissement du compte Microsoft parent.",
+        "de": "OAuth-Refresh-Token des Microsoft-Elternkontos.",
+        "es": "Token OAuth de actualización de la cuenta Microsoft del padre o madre."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Microsoft cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud Microsoft, en secondes (une minute minimum).",
+        "de": "Wie oft die Microsoft-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube de Microsoft, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "low_time_minutes",
+      "type": "number",
+      "label": {
+        "en": "Low time threshold (min)",
+        "fr": "Seuil de temps faible (min)",
+        "de": "Schwelle für wenig Zeit (Min.)",
+        "es": "Umbral de poco tiempo (min)"
+      },
+      "description": {
+        "en": "Minutes left under which the \"Screen time running low\" trigger fires.",
+        "fr": "Minutes restantes sous lesquelles le déclencheur « Temps d'écran bientôt épuisé » se produit.",
+        "de": "Verbleibende Minuten, unter denen der Auslöser „Bildschirmzeit wird knapp“ ausgelöst wird.",
+        "es": "Minutos restantes por debajo de los cuales se activa el disparador «Tiempo de pantalla casi agotado»."
+      },
+      "required": false,
+      "default": 15,
+      "min": 1,
+      "max": 240
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "screen_time_limit_reached",
+      "label": {
+        "en": "Screen time limit reached",
+        "fr": "Limite de temps d'écran atteinte",
+        "de": "Bildschirmzeit-Limit erreicht",
+        "es": "Límite de tiempo de pantalla alcanzado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A child used all of the daily screen time allowed.",
+        "fr": "Un enfant a utilisé tout le temps d'écran autorisé pour la journée.",
+        "de": "Ein Kind hat die gesamte erlaubte Tagesbildschirmzeit verbraucht.",
+        "es": "Un niño ha agotado todo el tiempo de pantalla permitido del día."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "child",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": { "en": "Child", "fr": "Enfant", "de": "Kind", "es": "Niño" }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "child_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Child name",
+            "fr": "Nom de l'enfant",
+            "de": "Name des Kindes",
+            "es": "Nombre del niño"
+          }
+        },
+        {
+          "key": "screen_time_minutes",
+          "type": "number",
+          "label": {
+            "en": "Screen time today (min)",
+            "fr": "Temps d'écran du jour (min)",
+            "de": "Bildschirmzeit heute (Min.)",
+            "es": "Tiempo de pantalla hoy (min)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "screen_time_low",
+      "label": {
+        "en": "Screen time running low",
+        "fr": "Temps d'écran bientôt épuisé",
+        "de": "Bildschirmzeit wird knapp",
+        "es": "Tiempo de pantalla casi agotado"
+      },
+      "description": {
+        "en": "A child has less time left than the configured threshold.",
+        "fr": "Il reste à un enfant moins de temps que le seuil configuré.",
+        "de": "Einem Kind bleibt weniger Zeit als die konfigurierte Schwelle.",
+        "es": "A un niño le queda menos tiempo que el umbral configurado."
+      },
+      "fields": [
+        {
+          "key": "child",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Child", "fr": "Enfant", "de": "Kind", "es": "Niño" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "child_name",
+          "type": "string",
+          "label": {
+            "en": "Child name",
+            "fr": "Nom de l'enfant",
+            "de": "Name des Kindes",
+            "es": "Nombre del niño"
+          }
+        },
+        {
+          "key": "remaining_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes left today",
+            "fr": "Minutes restantes aujourd'hui",
+            "de": "Verbleibende Minuten heute",
+            "es": "Minutos restantes hoy"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_screen_time",
+      "label": {
+        "en": "Refresh screen time",
+        "fr": "Rafraîchir le temps d'écran",
+        "de": "Bildschirmzeit aktualisieren",
+        "es": "Actualizar el tiempo de pantalla"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read Microsoft Family Safety now, without waiting for the next poll.",
+        "fr": "Lit Microsoft Family Safety maintenant, sans attendre la prochaine interrogation.",
+        "de": "Liest Microsoft Family Safety sofort, ohne die nächste Abfrage abzuwarten.",
+        "es": "Lee Microsoft Family Safety ahora, sin esperar a la próxima consulta."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "children",
+          "type": "number",
+          "label": {
+            "en": "Children found",
+            "fr": "Enfants trouvés",
+            "de": "Gefundene Kinder",
+            "es": "Niños encontrados"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_screen_time",
+      "label": {
+        "en": "Get the screen time of a child",
+        "fr": "Lire le temps d'écran d'un enfant",
+        "de": "Bildschirmzeit eines Kindes lesen",
+        "es": "Leer el tiempo de pantalla de un niño"
+      },
+      "description": {
+        "en": "Read the screen time used and left today by a child.",
+        "fr": "Lit le temps d'écran utilisé et restant aujourd'hui par un enfant.",
+        "de": "Liest die heute genutzte und verbleibende Bildschirmzeit eines Kindes.",
+        "es": "Lee el tiempo de pantalla usado y restante hoy por un niño."
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
-          "key": "device",
+          "key": "child",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": { "en": "Child", "fr": "Enfant", "de": "Kind", "es": "Niño" },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "used_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes used today",
+            "fr": "Minutes utilisées aujourd'hui",
+            "de": "Heute genutzte Minuten",
+            "es": "Minutos usados hoy"
+          }
+        },
+        {
+          "key": "remaining_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes left today (-1 if no limit)",
+            "fr": "Minutes restantes (-1 si aucune limite)",
+            "de": "Verbleibende Minuten (-1 ohne Limit)",
+            "es": "Minutos restantes (-1 sin límite)"
+          }
+        },
+        {
+          "key": "has_limit",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "A daily limit is set",
+            "fr": "Une limite quotidienne existe",
+            "de": "Ein Tageslimit ist gesetzt",
+            "es": "Hay un límite diario"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "screen_time",
+      "label": {
+        "en": "Screen time",
+        "fr": "Temps d'écran",
+        "de": "Bildschirmzeit",
+        "es": "Tiempo de pantalla"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Screen time used today by each child, with a refresh button.",
+        "fr": "Temps d'écran utilisé aujourd'hui par chaque enfant, avec un bouton de rafraîchissement.",
+        "de": "Heute von jedem Kind genutzte Bildschirmzeit, mit Aktualisierungsknopf.",
+        "es": "Tiempo de pantalla usado hoy por cada niño, con botón de actualización."
+      },
+      "icon": "monitor",
+      "action_timeout_seconds": 60
     }
   ]
 }
