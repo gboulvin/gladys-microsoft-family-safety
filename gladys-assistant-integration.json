@@ -8,8 +8,8 @@
     "de": "Windows- und Xbox-Bildschirmzeit Ihrer Kinder über Microsoft Family Safety",
     "es": "Tiempo de pantalla de Windows y Xbox de sus hijos con Microsoft Family Safety"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-microsoft-family-safety:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-microsoft-family-safety:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-microsoft-family-safety/main/cover.png",
   "categories": ["services"],
