@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0f3a5f"/>
+  <rect x="0" y="400" width="800" height="134" fill="#0b2d4a"/>
+  <!-- monitor -->
+  <rect x="120" y="90" width="320" height="200" rx="16" fill="#1b5e91" stroke="#ffffff" stroke-width="10"/>
+  <rect x="140" y="110" width="280" height="160" rx="6" fill="#2d8ccf"/>
+  <rect x="250" y="290" width="60" height="30" fill="#ffffff"/>
+  <rect x="205" y="318" width="150" height="12" rx="6" fill="#ffffff"/>
+  <!-- Windows-like panes -->
+  <g fill="#ffffff"><rect x="225" y="150" width="50" height="38"/><rect x="285" y="150" width="50" height="38"/><rect x="225" y="196" width="50" height="38"/><rect x="285" y="196" width="50" height="38"/></g>
+  <!-- clock -->
+  <circle cx="540" cy="230" r="100" fill="#ffffff"/>
+  <circle cx="540" cy="230" r="82" fill="#e8f3fb"/>
+  <path d="M540 230 L540 168 A62 62 0 0 1 594 261 Z" fill="#7fc241"/>
+  <line x1="540" y1="230" x2="540" y2="168" stroke="#0f3a5f" stroke-width="8" stroke-linecap="round"/>
+  <line x1="540" y1="230" x2="582" y2="254" stroke="#0f3a5f" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="540" cy="230" r="9" fill="#0f3a5f"/>
+  <text x="400" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff" text-anchor="middle">Microsoft Family Safety</text>
+  <text x="400" y="502" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#9fd0f0" text-anchor="middle">Windows / Xbox screen time</text>
+</svg>
